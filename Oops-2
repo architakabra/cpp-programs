@@ -33,3 +33,41 @@ int main()
     return 0;
 }
 *******************************************************************************************************************************************************************
+Ques: Encapsulation and abstraction using getter and setter
+Ans: #include <iostream>
+using namespace std;
+//encapsulation and abstraction
+
+class Student
+{
+    string name;
+    int age;
+    
+    public:
+    // setter function: set the private data members
+    void setter(string n, int a)
+    {
+        name = n;
+        age = a;
+    }
+    
+    // getter function: return the private data members value
+    
+    int getter()
+    {
+        return age;
+    }
+    void display()
+    {
+        cout<<name<<" "<<age<<endl;
+    }
+};
+int main()
+{
+    Student obj1;
+    obj1.setter("Archi", 21);
+    cout<<obj1.getter();
+
+    return 0;
+}
+*******************************************************************************************************************************************************************
