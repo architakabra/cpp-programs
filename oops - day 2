@@ -1,0 +1,289 @@
+ques: single level inheritance
+ans:
+#include <iostream>
+using namespace std;
+// single inheritance
+class Human
+{
+  protected:
+  string name;
+};
+
+class Person: public Human
+{
+  int age;
+  public:
+  Person(string n, int a)
+  {
+      name = n;
+      age = a;
+  }
+  
+  void display()
+  {
+      cout<<name<<" "<<age<<endl;
+  }
+};
+int main()
+{
+    Person obj("Archi", 21);
+    obj.display();
+
+    return 0;
+}
+*********************************************************************************************************************************************************************
+ques: multilevel inheritance
+ans:
+#include <iostream>
+using namespace std;
+// multilevel inheritance
+class Human
+{
+  protected:
+  string name;
+};
+
+class Person: public Human
+{
+    protected:
+    int age;
+};
+
+class Student: public Person
+{
+    int roll_no;
+    public:
+    
+    Student(string n, int a, int r)
+    {
+        name = n;
+        age = a;
+        roll_no = r;
+    }
+  
+  void display()
+  {
+      cout<<name<<endl;
+      cout<<age<<endl;
+      cout<<roll_no<<endl;
+      
+  }
+};
+int main()
+{
+    Student obj("Archi", 21, 45);
+    obj.display();
+
+    return 0;
+}
+********************************************************************************************************************************************************************
+ques: multiple inheritance
+ans:
+#include <iostream>
+using namespace std;
+// multiple inheritance
+class Human
+{
+  protected:
+  string name;
+};
+
+class Person
+{
+    protected:
+    int age;
+};
+
+class Student: public Human, public Person
+{
+    int roll_no;
+    public:
+    
+    Student(string n, int a, int r)
+    {
+        name = n;
+        age = a;
+        roll_no = r;
+    }
+  
+  void display()
+  {
+      cout<<name<<" "<<age<<" "<<roll_no<<endl;
+
+  }
+};
+int main()
+{
+    Student obj("Archi", 21, 45);
+    obj.display();
+
+    return 0;
+}
+*********************************************************************************************************************************************************************
+ques: hierarchial inheritance
+ans:
+#include <iostream>
+using namespace std;
+class Human
+{
+protected:
+    string name;
+};
+
+class Person : public Human
+{
+protected:
+    int age;
+
+public:
+    Person(string n, int a)
+    {
+        name = n;
+        age = a;
+    }
+
+    void displayPerson()
+    {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+    }
+};
+
+class Student : public Human
+{
+    int roll_no;
+
+public:
+    Student(string n, int r)
+    {
+        name = n;
+        roll_no = r;
+    }
+
+    void displayStudent()
+    {
+        cout << "Name: " << name << endl;
+        cout << "Roll No: " << roll_no << endl;
+    }
+};
+
+int main()
+{
+    Person obj1("Archi", 21);
+    Student obj2("XYZ", 45);
+
+    obj1.displayPerson();
+
+    cout << endl;
+
+    obj2.displayStudent();
+
+    return 0;
+}
+********************************************************************************************************************************************************************
+ques: function overloading
+ans:
+#include<iostream>
+using namespace std;
+
+//function overloading
+class Student
+{
+  int length;
+  int breadth;
+  
+  public:
+  int area(int l, int b)
+  {
+      return (l*b);
+  }
+  int area(int side)
+  {
+      return (side*side);
+  }
+};
+int main()
+{
+    Student obj;
+    cout<<"Area of rectangle is: "<< obj.area(3,4)<<endl;
+    cout<<"Area of square is: "<<obj.area(4)<<endl;
+    return 0;
+}
+*******************************************************************************************************************************************************************
+ques: operator overloading
+ans:
+#include<iostream>
+using namespace std;
+
+//operator overloading
+class Complex
+{
+  int real;
+  int imaginary;
+  
+  public:
+  Complex(int real, int imaginary)
+  {
+      this-> real = real;
+      this-> imaginary = imaginary;
+  }
+  void display()
+  {
+      cout<<real<<"+i"<<imaginary<<endl;
+  }
+};
+int main()
+{
+    Complex c1(3,4);
+    Complex c2(2,4);
+    c1.display();
+    c2.display();
+    
+    return 0;
+}
+********************************************************************************************************************************************************************
+ques: operator overloading (2)
+ans:
+#include<iostream>
+using namespace std;
+
+//operator overloading
+class Complex
+{
+  int real;
+  int imaginary;
+  
+  public:
+  Complex()
+  {
+      
+  }
+  Complex(int real, int imaginary)
+  {
+      this-> real = real;
+      this-> imaginary = imaginary;
+  }
+  
+  Complex operator + (Complex &c)
+  {
+      Complex ans;
+      ans.real = real + c.real;
+      ans.imaginary = imaginary + c.imaginary;
+      return ans;
+  }
+  
+  void display()
+  {
+      cout<<real<<"+i"<<imaginary<<endl;
+  }
+};
+int main()
+{
+    Complex c1(3,4);
+    Complex c2(2,4);
+    Complex c3 = c1+c2;
+    c3.display();
+    
+    return 0;
+}
+********************************************************************************************************************************************************************
